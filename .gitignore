@@ -1,0 +1,24 @@
+# Go
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace
+/vendor/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+
+# Env files
+*.env
+*.local
+
+# OS
+.DS_Store

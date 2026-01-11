@@ -1,0 +1,257 @@
+{
+  "info": {
+    "name": "Tournament Backend MVP",
+    "description": "Postman collection for the tournament backend MVP APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Get Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/healthz"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sports",
+      "item": [
+        {
+          "name": "List Sports",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sports"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tournaments",
+      "item": [
+        {
+          "name": "Create Tournament",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"City Open\",\n  \"sport_id\": 1,\n  \"format\": \"single_elim\",\n  \"start_time\": \"2024-09-01T10:00:00Z\"\n}"
+            },
+            "url": "{{baseUrl}}/tournaments"
+          }
+        },
+        {
+          "name": "List Tournaments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tournaments"
+          }
+        },
+        {
+          "name": "Get Tournament",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tournaments/:tournamentId",
+            "urlVariable": [
+              { "key": "tournamentId", "value": "1" }
+            ]
+          }
+        },
+        {
+          "name": "Open Tournament",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/tournaments/:tournamentId/open",
+            "urlVariable": [
+              { "key": "tournamentId", "value": "1" }
+            ]
+          }
+        },
+        {
+          "name": "Start Tournament",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/tournaments/:tournamentId/start",
+            "urlVariable": [
+              { "key": "tournamentId", "value": "1" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Players",
+      "item": [
+        {
+          "name": "Create Player",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Chen\",\n  \"email\": \"alex@example.com\",\n  \"rating\": 1200\n}"
+            },
+            "url": "{{baseUrl}}/tournaments/:tournamentId/players",
+            "urlVariable": [
+              { "key": "tournamentId", "value": "1" }
+            ]
+          }
+        },
+        {
+          "name": "List Players",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tournaments/:tournamentId/players",
+            "urlVariable": [
+              { "key": "tournamentId", "value": "1" }
+            ]
+          }
+        },
+        {
+          "name": "Request Player Update",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex.new@example.com\",\n  \"rating\": 1250\n}"
+            },
+            "url": "{{baseUrl}}/players/:playerId",
+            "urlVariable": [
+              { "key": "playerId", "value": "1" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Organizers",
+      "item": [
+        {
+          "name": "Create Organizer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Taylor Jones\",\n  \"email\": \"taylor@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/tournaments/:tournamentId/organizers",
+            "urlVariable": [
+              { "key": "tournamentId", "value": "1" }
+            ]
+          }
+        },
+        {
+          "name": "List Organizers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tournaments/:tournamentId/organizers",
+            "urlVariable": [
+              { "key": "tournamentId", "value": "1" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Player Update Requests",
+      "item": [
+        {
+          "name": "List Update Requests",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tournaments/:tournamentId/player-update-requests?status=pending",
+            "urlVariable": [
+              { "key": "tournamentId", "value": "1" }
+            ]
+          }
+        },
+        {
+          "name": "Approve Update Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organizer_id\": 1\n}"
+            },
+            "url": "{{baseUrl}}/player-update-requests/:requestId/approve",
+            "urlVariable": [
+              { "key": "requestId", "value": "1" }
+            ]
+          }
+        },
+        {
+          "name": "Reject Update Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organizer_id\": 1\n}"
+            },
+            "url": "{{baseUrl}}/player-update-requests/:requestId/reject",
+            "urlVariable": [
+              { "key": "requestId", "value": "1" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matches",
+      "item": [
+        {
+          "name": "List Matches",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tournaments/:tournamentId/matches",
+            "urlVariable": [
+              { "key": "tournamentId", "value": "1" }
+            ]
+          }
+        },
+        {
+          "name": "Report Match Result",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"winner_id\": 1\n}"
+            },
+            "url": "{{baseUrl}}/matches/:matchId/report-result",
+            "urlVariable": [
+              { "key": "matchId", "value": "1" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
